@@ -20,7 +20,7 @@ Both products have private repositories.
 Design private networks, automate Terraform with GitHub Actions and roll out a model behind Kong.
 
 **[Grafana dashboards for the CTO, DevOps, CFO and the teams they support](articles/grafana-dashboards.md)**<br>
-Follow one incident from the first alert to the customer impact and the cost per successful prediction.
+Follow one incident across nine teams. [Preview the dashboards and import the JSON](https://github.com/yoaoxd/devops-helper/tree/main/grafana).
 
 **[Why my PostgreSQL recovery test expects one missing row](articles/postgresql-restore.md)**<br>
 Use a missing row to check the recovery point, then test whether the restored database accepts writes.
@@ -32,6 +32,9 @@ See how an edit and its reversal can produce identical summaries in a Terraform 
 Trace a Kubernetes service from a local generator to the path Flux watches in Git.
 
 ## Engineering projects
+
+**[DevOps Helper](https://github.com/yoaoxd/devops-helper)** · Terraform, Grafana, GitHub Actions, Argo CD, Flux<br>
+Explore [nine dashboards by role](https://github.com/yoaoxd/devops-helper/tree/main/grafana), test infrastructure modules for AWS, Azure, Google Cloud and Kubernetes, or [rehearse a GitOps rollout](https://github.com/yoaoxd/devops-helper/tree/main/gitops). Includes CI workflows and a semantic release calculator.
 
 **[SOC2 Compliancer](https://github.com/yoaoxd/soc2-compliancer)** · Go, React, Terraform<br>
 Maps infrastructure findings across AWS, Azure and GCP to SOC 2 controls. [Follow a bucket access review](https://github.com/yoaoxd/soc2-compliancer/blob/main/PROJECT.md#example-review-a-bucket-access-finding) from evidence to a proposed configuration change.
