@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="224" viewBox="0 0 780 224" role="img" aria-labelledby="title">
+  <title id="title">The observed tag change takes platform to manual-edit. A proposed rollback goes in the opposite direction.</title>
+  <rect width="780" height="224" rx="17" fill="#0b1931"/>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="27" text-anchor="middle">
+    <g stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="#83e5d4" d="M206 104C283 48 476 48 553 104m-4-21 4 21-22 1"/>
+      <path stroke="#ffbd87" d="M553 120c-77 56-270 56-347 0m4 21-4-21 22-1"/>
+    </g>
+    <text x="380" y="43" fill="#83e5d4">resource_drift</text>
+    <text x="380" y="201" fill="#ffbd87">resource_changes</text>
+    <g fill="#faf8f2" font-weight="bold">
+      <text x="107" y="121">platform</text>
+      <text x="665" y="121">manual-edit</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 146" width="500" height="146" role="img" aria-label="Planea">
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".3">
+      <stop stop-color="#211c40"/><stop offset="1" stop-color="#50467b"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="500" height="146" rx="17"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="500" height="146" fill="url(#bg)"/>
+    <g fill="none" stroke="#c4b8ff" opacity=".21" stroke-width="1.5">
+      <circle cx="379" cy="81" r="72"/><circle cx="379" cy="81" r="101"/><circle cx="379" cy="81" r="132"/>
+    </g>
+    <path d="M189 157C250 77 282 134 299 83S353 61 386 82 474 35 501 88" fill="none" stroke="#d5cafc" stroke-width="2.4" stroke-dasharray="5 7"/>
+    <path fill="#aca2ff" d="M333 51h74q15 0 15 15v30q0 15-15 15h-39l-15 14v-14h-20q-15 0-15-15V66q0-15 15-15Z"/>
+    <g transform="rotate(7 374 58)">
+      <path fill="#eeff73" stroke="#3c315d" stroke-width="4" d="M347 25h69q17 0 17 17v26q0 17-17 17h-5v17l-20-17h-44q-17 0-17-17V42q0-17 17-17Z"/>
+      <g fill="#292442"><circle cx="361" cy="55" r="5.7"/><circle cx="381" cy="55" r="5.7"/><circle cx="401" cy="55" r="5.7"/></g>
+    </g>
+    <path fill="#f9f4ff" d="M305 22q0 13 12 13-12 0-12 13 0-13-12-13 12 0 12-13zm142 69q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9z"/>
+    <circle cx="275" cy="114" r="6" fill="#eeff73"/>
+    <text x="29" y="91" fill="#f9f6ff" font-family="'Avenir Next','Segoe UI',Arial,sans-serif" font-weight="700" font-size="57" letter-spacing="-2.2">Plan<tspan fill="#eeff73">ea</tspan></text>
+    <path d="m223 78 20-20m-18 0h18v18" fill="none" stroke="#eeff73" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

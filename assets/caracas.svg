@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1040 304" width="1040" height="304" role="img" aria-labelledby="title desc">
+  <title id="title">Juan De Sousa · Senior Platform Engineer</title>
+  <desc id="desc">A cable car climbs El Ávila at sunset above Caracas, Venezuela.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1040" height="304" rx="20"/></clipPath>
+    <radialGradient id="sky" cx="798" cy="188" r="540" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 92) scale(1 .53)">
+      <stop stop-color="#ffcf87"/>
+      <stop offset=".22" stop-color="#fc996d"/>
+      <stop offset=".4" stop-color="#bb6077"/>
+      <stop offset=".62" stop-color="#574379"/>
+      <stop offset=".82" stop-color="#202e56"/>
+      <stop offset="1" stop-color="#0b1931"/>
+    </radialGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fff8c1"/><stop offset=".68" stop-color="#ffd392"/><stop offset="1" stop-color="#ffb16f"/>
+    </linearGradient>
+    <linearGradient id="ridge" x2=".2" y2="1">
+      <stop stop-color="#172750"/><stop offset=".47" stop-color="#23496b"/><stop offset="1" stop-color="#5f92a0"/>
+    </linearGradient>
+    <linearGradient id="city" x2="0" y2="1">
+      <stop stop-color="#172f50"/><stop offset="1" stop-color="#09182f"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#0b1931"/><stop offset=".37" stop-color="#0b1931"/><stop offset=".6" stop-color="#0b1931" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="windows" width="27" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 3h4m4 0h2m10 6h3M3 13h3m8 0h3" stroke="#ffe0a2" stroke-width="1.6"/>
+      <path d="M16 3h4M6 8h5m13 5h3" stroke="#69ccc5" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 44V0h44" fill="none" stroke="#8badcd" stroke-width="1"/>
+    </pattern>
+    <path id="star" d="M0-6Q.45-.5 5 0 .45.5 0 6-.45.5-5 0-.45-.5 0-6Z"/>
+    <g id="tower">
+      <path fill="#0b1b34" d="M0 0h19v91H0zM2-3h15v3H2zM6-6h7v3H6z"/>
+      <path fill="#39506c" d="M2 2h15v78H2z"/>
+      <path fill="url(#windows)" d="M2 2h15v78H2z"/>
+      <path stroke="#081d35" stroke-width="1.4" d="M4 1v81m6-81v81m5-81v81M0 17h19M0 36h19M0 52h19"/>
+      <path d="M1 1v63" stroke="#fcac80" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1040" height="304" fill="url(#sky)"/>
+    <g fill="#fef2d6">
+      <use xlink:href="#star" x="553" y="52"/><use xlink:href="#star" x="707" y="22"/>
+      <use xlink:href="#star" x="973" y="33"/><use xlink:href="#star" x="615" y="119"/>
+      <circle cx="527" cy="92" r="1.6"/><circle cx="639" cy="36" r="1.4"/>
+      <circle cx="571" cy="14" r="1"/><circle cx="594" cy="76" r=".9"/>
+      <circle cx="675" cy="67" r="1.3"/><circle cx="772" cy="49" r="1"/>
+      <circle cx="889" cy="22" r="1.5"/><circle cx="1002" cy="56" r="1.1"/>
+      <circle cx="759" cy="10" r="1"/><circle cx="824" cy="20" r="1.3"/>
+      <circle cx="864" cy="65" r="1"/><circle cx="506" cy="24" r="1"/>
+    </g>
+    <circle cx="783" cy="151" r="82" fill="none" stroke="#ffcf97" opacity=".25"/>
+    <circle cx="783" cy="151" r="66" fill="url(#sun)"/>
+    <g fill="#ffd6a6" opacity=".48">
+      <path d="m610 109 53-4 13 1 32-6 32 6 43 3zm243-22 35-4 8-3 23 5 25 2zm-366 70 88-7 22-4 28 6 48 5z"/>
+      <path d="M678 123h-31l29-2h76l-8 2zm153-53 23-3 29 3zm-175 94 54-5 92 5z"/>
+    </g>
+    <!-- The ridge and the cylindrical hotel above the cable car station. -->
+    <path fill="#985475" d="m420 183 62-13 22 5 43-10 22 10 18-3 27 7 24-9 28 9 21-6 25-3 18-8 21-2 43 5 66-21 23 10 71-24 86 16v158H420Z"/>
+    <path fill="#554473" d="m436 185 30 4 54-13 25 4 21 10 31-6 52 13 39-10 22 1 32-10 23-4 38 12 31-17 206-12v147H436Z"/>
+    <path fill="url(#ridge)" d="m436 251 89-33 33-7 18-10 30 7 28-4 23 6 18-9 17-3 21-8 8 1 20-9 5-8 20-3 12-8 15-1 23-14 21-4 18-18 14-2 13-9 10-1 21-16 30-3 12 4 24-11 20-1 20-8 21 4v222H436Z"/>
+    <path fill="#557496" opacity=".8" d="m709 201 49-23 34-12-12 11 29-11-43 29 12-14zm64 15 53-50 21-10 11-19-4 21 18-14-25 35-26 4zm83-30 38-64 22-19-8 24 8-3-21 35-6-5zm68-49 27-34 37-12-21 14-5 12-12-1z"/>
+    <path fill="#182e51" opacity=".77" d="m808 223 15-15 17-6 15-18 18-5 25-18 9-13 12-2 9-16 21-9 5-10 37-22 15-1 34-9v171z"/>
+    <path fill="#325875" d="m869 222 36-24 18-17 10-4 18-15 4-9 17-7 37-31 4-11 27-22v166z"/>
+    <g transform="translate(924 94)">
+      <path d="M-12 2v-7h5v-24h15v23h7v7z" fill="#182543"/>
+      <path d="M-7-29v23m3-23v22" stroke="#ffc185" stroke-width="1.6"/>
+      <path d="M-7-25H7m-14 5H7m-14 5H7m-14 5H7" stroke="#734d66" stroke-width="1.4"/>
+      <ellipse cy="-29" rx="9" ry="2" fill="#15203a"/>
+      <path d="M0-30v-14m-19 46v-24m-3 9h6" stroke="#162744" stroke-width="1.3"/>
+      <circle cy="-44" r="1.4" fill="#ffe7ae"/>
+    </g>
+    <!-- Caracas cableway. -->
+    <g stroke="#101c36" fill="none">
+      <path d="M427 262Q728 191 916 92" stroke-width="2.4"/>
+      <path d="M427 268Q728 197 916 95" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(699 187)">
+      <path d="M-8-1 8-7M0-4v12l6 6" fill="none" stroke="#101c36" stroke-width="3"/>
+      <path d="M-16 13h31l5 9-2 15-6 5h-25l-6-5-1-15z" fill="#ee785c" stroke="#101c36" stroke-width="3"/>
+      <path fill="#112039" d="M-15 18h29l3 11h-34zM-16 35h32l-4 6h-24z"/>
+      <path fill="#ffc580" d="M-12 19h6v8h-9zm9 0h9v8h-9z"/>
+      <path d="M-13 11h26" stroke="#101c36" stroke-width="4"/>
+    </g>
+    <!-- Foothills, city lights and the twin towers of Parque Central. -->
+    <path fill="#1b3c5a" d="m406 216 37-10 28 7 12-2 42 19 14-4 12 5 24-3 13 7 32 5 68 14 31-16 33 2 34-18 43-4 18-8 62-14 68-34 27 1 36-15v156H406Z"/>
+    <path fill="url(#windows)" opacity=".72" d="m565 246 44-2 38 11 126-7 47-15 52-5 35-20 37-2 50-22 46-10v124H565Z"/>
+    <path fill="#142e4d" d="M528 291v-37h23v-13h12v20h9v-16h18v14h21v-5h24v11h18v-19h10v22h33v-18h11v-17h14v20h10v-7h13v13h17v-29h15v10h8v-8h8v-4h15v17h26v-14h18v21h19v-31h15v8h25v-21h22v35h16v-20h15v-13h22v-15h23v8h32v97Z"/>
+    <use xlink:href="#tower" x="797" y="199"/>
+    <use xlink:href="#tower" x="824" y="196"/>
+    <path fill="url(#city)" d="m405 228 43-6 39 14 21-4 44 13 40 20 57 6 24 12 23-6v-16h13v9h16v-17h15v15h14v-20h14v12h20v13h27v-15h13v14h20v-37h18v13h13v12h19v-32h12v-16h13v8h15v34h6v-13h17v-8h10v-12h9v-14h24v25h10v-14h16v86H405Z"/>
+    <path fill="url(#windows)" opacity=".9" d="m602 290 67-16 14 6 17-7h20v-15h19v20h19v-24h8v15h18v14h34v-10h9v8h26v-39h10v10h11v24h20v-10h8v-34h7v-15h10v8h14v34h35v-10h20v-34h14v25h38v52H602Z"/>
+    <path fill="#09172e" d="m0 258 417-16 66 15 48 6 48 21 52 2 63 11 41-5 75 7 52-12 28-2 27-13 32-2 26-11 19-1 46-26v72H0Z"/>
+    <rect width="1040" height="304" fill="url(#shade)"/>
+    <path d="M0 0H440V304H0Z" fill="url(#grid)" opacity=".11"/>
+    <g font-family="'Avenir Next','Segoe UI',Arial,sans-serif">
+      <g transform="translate(53 70)" stroke="#75e4d6" stroke-width="2.5" fill="none">
+        <path d="M0 11Q-10 1-10-4a10 10 0 1 1 20 0Q10 1 0 11Z"/>
+        <circle cy="-4" r="3.3"/>
+      </g>
+      <text x="78" y="77" fill="#92ecda" font-size="20" font-weight="600" letter-spacing="3">CARACAS, VENEZUELA</text>
+      <text x="39" y="166" font-size="76" fill="#fffaf1" font-weight="700" letter-spacing="-3.3">Juan De Sousa</text>
+      <text x="43" y="225" font-size="38" fill="#d6e5f4" font-weight="500" letter-spacing="-.65">Senior Platform Engineer</text>
+    </g>
+  </g>
+</svg>

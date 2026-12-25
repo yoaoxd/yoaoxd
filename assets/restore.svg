@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="200" viewBox="0 0 780 200" role="img" aria-labelledby="title">
+  <title id="title">A timeline shows rows 1–100 before the dump, row 101 after it, and a write probe with ID 102 after recovery.</title>
+  <rect width="780" height="200" fill="#0b1931" rx="17"/>
+  <path stroke="#8197b0" stroke-width="3" d="M54 94h675m-14-12 14 12-14 12"/>
+  <g fill="#0b1931" stroke-width="4">
+    <circle cx="119" cy="94" r="12" stroke="#83e5d4"/>
+    <circle cx="387" cy="94" r="12" stroke="#ffbd87"/>
+    <circle cx="648" cy="94" r="12" stroke="#bcaaff"/>
+  </g>
+  <g font-family="'Avenir Next','Segoe UI',Arial,sans-serif" font-weight="600" font-size="29" text-anchor="middle">
+    <text x="119" y="54" fill="#83e5d4">IDs 1–100</text>
+    <text x="387" y="54" fill="#ffbd87">ID 101</text>
+    <text x="648" y="54" fill="#bcaaff">ID 102</text>
+    <g fill="#fef9f0" font-size="26" font-weight="500">
+      <text x="119" y="156">Before dump</text>
+      <text x="387" y="156">After dump</text>
+      <text x="648" y="156">After restore</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="214" viewBox="0 0 780 214" role="img" aria-labelledby="title">
+  <title id="title">The CLI writes to generated/orders-api. Flux reads clusters/production/orders-api in the configured Git source.</title>
+  <rect width="780" height="214" fill="#0b1931" rx="17"/>
+  <path d="M28 107h724" stroke="#334860" stroke-width="2"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="4" fill="none">
+    <path stroke="#83e5d4" d="M31 37h46v35H31zm9 10 7 7-7 7m14 0h10"/>
+    <path stroke="#ffbd87" d="M42 151v21m0-6q0-7 12-7t12-12"/>
+    <g stroke="#ffbd87"><circle cx="42" cy="143" r="6"/><circle cx="42" cy="178" r="6"/><circle cx="66" cy="140" r="6"/></g>
+  </g>
+  <g font-family="'Avenir Next','Segoe UI',Arial,sans-serif" font-weight="600" font-size="27">
+    <text x="101" y="64" fill="#83e5d4">CLI</text>
+    <text x="101" y="170" fill="#ffbd87">Flux</text>
+  </g>
+  <g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="28" fill="#fef9f0">
+    <text x="208" y="64">generated/<tspan fill="#83e5d4">orders-api</tspan></text>
+    <text x="208" y="170">clusters/production/<tspan fill="#ffbd87">orders-api</tspan></text>
+  </g>
+</svg>
