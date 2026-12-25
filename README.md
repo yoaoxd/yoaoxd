@@ -8,13 +8,19 @@ I build **Kubernetes** platforms, provision infrastructure with **Terraform** an
 
 <a href="https://www.planea.chat"><img src="assets/planea.svg" width="49%" alt="Visit Planea"></a> <a href="https://geovz.com"><img src="assets/geovz.svg" width="49%" alt="Play GeoVZ"></a>
 
-**[Planea](https://www.planea.chat)** helps people discover places and events in Caracas and make plans together over WhatsApp.
+**[Planea](https://www.planea.chat)** is an AI-powered suite for Venezuelan businesses. Owners can launch a website, publish QR menus and catalogs, track orders, and manage appointments and reservations. Customers can ask about products and availability, discover nearby places and plan outings together on WhatsApp. We're preparing to expand from Caracas to other parts of Venezuela.
 
-**[GeoVZ](https://geovz.com)** challenges players to pinpoint their location in Venezuela using clues from street imagery.
+**[GeoVZ](https://geovz.com)** turns Venezuela into a geography game. Look around a 360° panorama, spot a clue in a road sign or a mountain range, then drop a pin on the map. Play five rounds, take on the daily challenge or invite a friend to a head-to-head match.
 
 Both products have private repositories.
 
 ## Technical articles
+
+**[Building a Kubernetes platform from scratch on AWS, Azure and Google Cloud](articles/kubernetes-platform.md)**<br>
+Design private networks, automate Terraform with GitHub Actions and roll out a model behind Kong.
+
+**[Grafana dashboards for the CTO, DevOps, CFO and the teams they support](articles/grafana-dashboards.md)**<br>
+Follow one incident from the first alert to the customer impact and the cost per successful prediction.
 
 **[Why my PostgreSQL recovery test expects one missing row](articles/postgresql-restore.md)**<br>
 Use a missing row to check the recovery point, then test whether the restored database accepts writes.
