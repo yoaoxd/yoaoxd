@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="424" viewBox="0 0 880 424" role="img" aria-labelledby="title desc">
+  <title id="title">Three views of one prediction service</title>
+  <desc id="desc">Illustrative data for different decision windows. The CTO sees 20 percent of a 30-day budget left. Engineers see the hourly burn of 18 times the target rate. Finance compares 50 and 60 dollars per 1,000 successes.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#0b1931"/><stop offset="1" stop-color="#152846"/>
+    </linearGradient>
+  </defs>
+  <rect width="880" height="424" fill="url(#bg)" rx="19"/>
+  <g font-family="'Avenir Next','Segoe UI',Arial,sans-serif">
+    <text x="33" y="50" fill="#ffffff" font-size="28" font-weight="700">Prediction service</text>
+    <text x="845" y="49" fill="#abc2d8" text-anchor="end" font-size="20" letter-spacing="2">SAMPLE DATA</text>
+    <path d="M32 74h816M32 186h816M32 297h816" stroke="#3b4b65" stroke-width="1.5"/>
+    <g fill="#fffaf1" font-weight="600" font-size="27">
+      <text x="33" y="123">CTO</text>
+      <text x="33" y="235">DevOps</text>
+      <text x="33" y="347">CFO</text>
+    </g>
+    <g font-size="22" fill="#bbcee1">
+      <text x="33" y="154">30 days</text>
+      <text x="33" y="266">Last hour</text>
+      <text x="33" y="378">Closed months</text>
+      <text x="251" y="154">Budget left</text>
+      <text x="251" y="266">Burn rate</text>
+      <text x="251" y="378">Per 1,000 successes</text>
+    </g>
+    <g font-weight="700" font-size="36">
+      <text x="250" y="121" fill="#ffcb83">20%</text>
+      <text x="250" y="233" fill="#ff9688">18×</text>
+      <text x="250" y="345" fill="#89e6d4">+20%</text>
+    </g>
+    <rect x="500" y="104" width="340" height="20" rx="5" fill="#3b4862"/>
+    <rect x="500" y="104" width="68" height="20" rx="5" fill="#ffcb83"/>
+    <text x="500" y="156" font-size="21" fill="#e0e9f0">200 of 1,000 remaining</text>
+    <rect x="500" y="218" width="340" height="20" rx="5" fill="#3b4862"/>
+    <rect x="500" y="218" width="306" height="20" rx="5" fill="#ff9688"/>
+    <path d="M745 209v39" stroke="#fff9f3" stroke-width="3"/>
+    <text x="500" y="269" font-size="21" fill="#e0e9f0">Fast-burn threshold 14.4×</text>
+    <rect x="500" y="325" width="200" height="20" rx="5" fill="#91a1c5"/>
+    <rect x="500" y="362" width="240" height="20" rx="5" fill="#89e6d4"/>
+    <g font-size="22" fill="#e2edf5" font-weight="600">
+      <text x="714" y="343">$50.00</text>
+      <text x="754" y="380">$60.00</text>
+    </g>
+  </g>
+</svg>

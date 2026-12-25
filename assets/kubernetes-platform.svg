@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="502" viewBox="0 0 880 502" role="img" aria-labelledby="title desc">
+  <title id="title">One regional Kubernetes deployment</title>
+  <desc id="desc">Clients reach the cloud load balancer over HTTPS. Kong sends traffic to a private API which calls the GPU pool. GitHub Actions plans infrastructure and Flux reconciles applications. The GPU workloads read a versioned model.</desc>
+  <defs>
+    <linearGradient id="panel" x2="1" y2=".8">
+      <stop stop-color="#0c1932"/><stop offset="1" stop-color="#152642"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path fill="#85ead5" d="M0 0 6 3 0 6Z"/>
+    </marker>
+    <marker id="delivery" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path fill="#c0b8ff" d="M0 0 6 3 0 6Z"/>
+    </marker>
+  </defs>
+  <rect width="880" height="502" rx="19" fill="url(#panel)"/>
+  <rect x="265" y="23" width="589" height="190" rx="19" fill="#102f41" stroke="#468780" stroke-width="2" stroke-dasharray="7 6"/>
+  <g font-family="'Avenir Next','Segoe UI',Arial,sans-serif" text-anchor="middle" font-weight="600">
+    <g font-size="21" letter-spacing="2">
+      <text x="137" y="68" fill="#ffd19a">PUBLIC EDGE</text>
+      <text x="559" y="68" fill="#89ead8">PRIVATE CLUSTER</text>
+    </g>
+    <g fill="#101d34" stroke="#83e5d4" stroke-width="2">
+      <rect x="292" y="100" width="137" height="92" rx="13"/>
+      <rect x="482" y="100" width="122" height="92" rx="13"/>
+      <rect x="657" y="100" width="170" height="92" rx="13"/>
+    </g>
+    <rect x="25" y="100" width="215" height="92" rx="13" fill="#3e3041" stroke="#fbc08d" stroke-width="2"/>
+    <g font-size="27" fill="#fffaf2">
+      <text x="132" y="141">Cloud LB</text>
+      <text x="360" y="141">Kong</text>
+      <text x="543" y="141">API</text>
+      <text x="742" y="141">GPU pool</text>
+    </g>
+    <g font-size="21" fill="#bdd1e6">
+      <text x="132" y="172">TCP 443</text>
+      <text x="360" y="172">HTTPS</text>
+      <text x="543" y="172">Private</text>
+      <text x="742" y="172">Inference</text>
+    </g>
+    <g stroke="#85ead5" stroke-width="3" marker-end="url(#arrow)" fill="none">
+      <path d="M240 146h48"/><path d="M429 146h49"/><path d="M604 146h49"/>
+      <path d="M742 250v-54"/>
+    </g>
+    <rect x="627" y="250" width="202" height="80" rx="12" fill="#194452"/>
+    <text x="728" y="283" fill="#97f6e3" font-size="24">Model store</text>
+    <text x="728" y="311" font-size="20" fill="#dae8f0">Private access</text>
+    <g fill="#282847" stroke="#857fc0" stroke-width="2">
+      <rect x="25" y="246" width="215" height="86" rx="13"/>
+      <rect x="291" y="246" width="281" height="86" rx="13"/>
+      <rect x="25" y="379" width="215" height="73" rx="13"/>
+      <rect x="291" y="379" width="281" height="73" rx="13"/>
+    </g>
+    <g fill="#f3eeff" font-size="23">
+      <text x="132" y="281">GitHub Actions</text>
+      <text x="132" y="309" fill="#cec6ff">OIDC</text>
+      <text x="431" y="281">Cloud foundation</text>
+      <text x="431" y="309" fill="#cec6ff">Terraform</text>
+      <text x="132" y="423">Release in Git</text>
+      <text x="431" y="423">Flux reconciliation</text>
+    </g>
+    <g fill="none" stroke="#c0b8ff" stroke-width="3" marker-end="url(#delivery)">
+      <path d="M240 289h47"/><path d="M240 415h47"/>
+      <path d="M572 415h25V233H455v-16" stroke-dasharray="7 6"/>
+    </g>
+    <g font-size="20" fill="#bcd8dd">
+      <text x="725" y="402">Same pattern for</text>
+      <text x="725" y="432" fill="#9af3dc" font-weight="700">EKS · AKS · GKE</text>
+    </g>
+  </g>
+</svg>
