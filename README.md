@@ -1,71 +1,68 @@
-# Hi, I'm Juan De Sousa.
+![Juan De Sousa — Senior Platform Engineer in Caracas, Venezuela](assets/caracas.svg)
 
-### Senior Platform Engineer | Kubernetes · Terraform · GitOps · Cloud Reliability
+I build **Kubernetes** platforms, provision infrastructure with **Terraform** and automate deployments with **GitOps**. In **10+ years in IT**, I’ve built an Azure platform from scratch, led cloud migrations and operated GPU workloads.
 
-I build and operate cloud platforms that help engineering teams deploy, recover, and maintain production services with confidence. I bring **10+ years of experience in IT**, hands-on infrastructure ownership, and technical leadership working directly with CTOs.
-
-**Based in Caracas, Venezuela (UTC−4).**
-
-[LinkedIn](https://linkedin.com/in/juanmdsousa/) · [Email](mailto:juanmdsousa@gmail.com)
-
-## What I bring to a platform team
-
-- **Platform ownership:** Built an Azure production platform from the ground up with AKS and infrastructure automation, covering delivery workflows and ongoing operations.
-- **Developer enablement:** Designed component-specific CI/CD pipelines and FluxCD GitOps workflows to make deployments repeatable and changes reviewable. Previous experience includes Jenkins delivery workflows on AWS.
-- **Architecture and migration leadership:** Led cloud migration initiatives directly with CTOs and maintained technical continuity through CTO transitions.
-- **Infrastructure as Code:** Used Terraform to reproduce an enterprise architecture for a Badgr deployment, translating infrastructure requirements into repeatable configuration.
-- **AI infrastructure:** Deployed and operated GPU-backed LLM services on Kubernetes.
-- **Security and operations:** Implemented infrastructure controls supporting SOC 2 examinations, connecting platform configuration with operational practices and evidence.
-
-## Featured engineering projects
-
-### [Disaster Recovery Lab](https://github.com/yoaoxd/disaster-recovery-lab)
-
-A reproducible **PostgreSQL recovery lab** built around the question: can a backup actually restore usable data after a failure? It implements data-loss, service-loss, and corrupted-backup scenarios using disposable Docker containers and synthetic data.
-
-- Logical backups with `pg_dump`, clean-room restores with `pg_restore`, and SHA-256 archive integrity checks.
-- Exact baseline comparisons, an expected post-backup data-loss check, and a database write probe.
-- Database-level recovery-time and recovery-point-age measurements against configurable targets, with JSON evidence reports.
-- Documented operator runbook, recovery tradeoffs, and explicit validation limits.
-
-**Demonstrates:** recovery engineering · PostgreSQL · Python · Docker · RTO/RPO reasoning · operational documentation. This is a local reference lab; production failover and end-to-end service recovery are outside its implemented scope. See the repository for validation status.
-
-### [SOC2 Compliancer](https://github.com/yoaoxd/soc2-compliancer)
-
-A multi-cloud platform for infrastructure control analysis and Terraform bundle generation. Combines a Go API and React dashboard with AWS, Azure, and GCP modules, control mappings, scan history, and reviewable remediation proposals.
-
-**Demonstrates:** Terraform · cloud security · SOC 2 control mapping · Go · multi-cloud architecture.
-
-| Project | Engineering focus |
-| --- | --- |
-| [GitOps Developer Platform](https://github.com/yoaoxd/gitops-developer-platform) | Kubernetes service scaffolding, optional Flux resources, and Git-based rollback guidance. |
-| [Infrastructure Drift Monitor](https://github.com/yoaoxd/infrastructure-drift-monitor) | Python CLI reporting recorded drift and proposed changes from Terraform JSON plans. |
-| [LLM Inference Platform](https://github.com/yoaoxd/llm-inference-platform) | Kubernetes manifests for GPU inference and compute-cost estimates from supplied rates. |
-| [Cloud Reliability Lab](https://github.com/yoaoxd/cloud-reliability-lab) | SQLite backup and restore, request-based SLO reports, and recovery runbooks. |
-| [AI DevOps Prompts](https://github.com/yoaoxd/ai-devops-prompts) | Reusable prompts for CI/CD reviews, testing, and troubleshooting, with a worked example and evaluation criteria. |
-
-These are independent reference implementations. Each repository documents its scope, design decisions, and validation limits.
-
-## Core technologies
-
-**Platform:** Kubernetes · AKS · Docker · Helm · Linux  
-**Infrastructure automation:** Terraform · Ansible · Python · Bash  
-**Delivery:** GitHub Actions · FluxCD · Jenkins · ArgoCD · Git  
-**Cloud:** Microsoft Azure · AWS · Google Cloud · Oracle Cloud Infrastructure  
-**Data and workloads:** PostgreSQL · Redis · GPU-backed LLM inference
+[LinkedIn](https://linkedin.com/in/juanmdsousa/) &nbsp;·&nbsp; [Email](mailto:juanmdsousa@gmail.com) &nbsp;·&nbsp; [Work profile](https://github.com/jdesousa-bc)
 
 ## Products I build
 
-- **[GeoVZ](https://geovz.com):** A web geography game focused on Venezuela, combining real-world imagery, location discovery, and competitive play. Source code is private.
-- **[Planea](https://www.planea.chat):** An AI-assisted local discovery and planning platform for businesses, services, and events in Caracas. Source code is private.
+<a href="https://www.planea.chat"><img src="assets/planea.svg" width="49%" alt="Visit Planea"></a> <a href="https://geovz.com"><img src="assets/geovz.svg" width="49%" alt="Play GeoVZ"></a>
 
-## Let's connect
+**[Planea](https://www.planea.chat)** helps people discover places and events in Caracas and make plans together over WhatsApp.
 
-I'm interested in teams that need an engineer who can own platform architecture, improve delivery workflows, and carry changes through production operations.
+**[GeoVZ](https://geovz.com)** challenges players to pinpoint their location in Venezuela using clues from street imagery.
 
-- **Location:** Caracas, Venezuela · UTC−4, aligned with U.S. East Coast working hours.
-- **Opportunities:** Remote Senior Platform Engineer roles and long-term international contractor engagements with U.S. companies.
-- **Languages:** Spanish · English · Portuguese.
-- **Contact:** [LinkedIn](https://linkedin.com/in/juanmdsousa/) · [juanmdsousa@gmail.com](mailto:juanmdsousa@gmail.com).
+Both products have private repositories.
 
-Professional contributions from the past two years also appear under my dedicated work account, [@jdesousa-bc](https://github.com/jdesousa-bc).
+## Technical articles
+
+**[Why my PostgreSQL recovery test expects one missing row](articles/postgresql-restore.md)**<br>
+Use a missing row to check the recovery point, then test whether the restored database accepts writes.
+
+**[What changed outside Terraform, and what will it do next?](articles/terraform-drift.md)**<br>
+See how an edit and its reversal can produce identical summaries in a Terraform report.
+
+**[Which directory will Flux deploy?](articles/gitops-flux.md)**<br>
+Trace a Kubernetes service from a local generator to the path Flux watches in Git.
+
+## Engineering projects
+
+**[SOC2 Compliancer](https://github.com/yoaoxd/soc2-compliancer)** · Go, React, Terraform<br>
+Maps infrastructure findings across AWS, Azure and GCP to SOC 2 controls. [Follow a bucket access review](https://github.com/yoaoxd/soc2-compliancer/blob/main/PROJECT.md#example-review-a-bucket-access-finding) from evidence to a proposed configuration change.
+
+**[Disaster Recovery Lab](https://github.com/yoaoxd/disaster-recovery-lab)** · PostgreSQL, Python, Docker<br>
+Simulates data loss, a missing database and a corrupt backup in disposable containers. [Try a recovery drill](https://github.com/yoaoxd/disaster-recovery-lab#quick-start) and inspect the results.
+
+<details>
+<summary><strong>More projects and tools</strong></summary>
+
+- [GitOps Developer Platform](https://github.com/yoaoxd/gitops-developer-platform) generates Kubernetes manifests and optional Flux resources from one service definition.
+- [Infrastructure Drift Monitor](https://github.com/yoaoxd/infrastructure-drift-monitor) separates observed drift from proposed changes in Terraform plans.
+- [LLM Inference Platform](https://github.com/yoaoxd/llm-inference-platform) generates GPU inference manifests and estimates compute costs from supplied rates.
+- [Cloud Reliability Lab](https://github.com/yoaoxd/cloud-reliability-lab) covers SQLite recovery drills, SLO reports and runbooks.
+- [AI DevOps Prompts](https://github.com/yoaoxd/ai-devops-prompts) includes prompts for CI/CD reviews, testing and troubleshooting, with a worked example.
+
+</details>
+
+## Platform experience
+
+- I worked with CTOs on **cloud migrations**, built a production platform on AKS and recreated an enterprise architecture in Terraform for a Badgr deployment.
+- I designed **CI/CD pipelines** for individual services, built GitOps workflows with Flux and used Jenkins to deliver workloads on AWS.
+- I ran **language models on Kubernetes** with GPU acceleration and implemented infrastructure controls for SOC 2 examinations.
+
+<details>
+<summary><strong>Technology stack</strong></summary>
+
+- **Platform** · Kubernetes, AKS, Docker, Helm, Linux
+- **Automation** · Terraform, Ansible, Python, Bash
+- **Delivery** · GitHub Actions, Flux, Jenkins, Argo CD, Git
+- **Cloud** · Azure, AWS, Google Cloud, Oracle Cloud Infrastructure
+- **Data and workloads** · PostgreSQL, Redis, GPU inference
+
+</details>
+
+---
+
+I'm open to **remote Senior Platform Engineer roles** and long-term contracts with U.S. teams. I’m based in Caracas (UTC−4), work U.S. East Coast hours and speak English, Spanish and Portuguese.
+
+[juanmdsousa@gmail.com](mailto:juanmdsousa@gmail.com) &nbsp;·&nbsp; [LinkedIn](https://linkedin.com/in/juanmdsousa/)
