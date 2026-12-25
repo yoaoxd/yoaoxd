@@ -10,6 +10,14 @@ I would give each person a different starting point in Grafana and a way to foll
 
 [CTO](#1-should-the-cto-pause-the-rollout) · [DevOps](#2-how-devops-locates-the-failure) · [CFO](#3-how-the-cfo-explains-the-cost-increase) · [Product and Support](#4-how-product-and-support-measure-impact) · [Security and ML](#5-what-security-and-ml-teams-should-check) · [Implementation](#6-build-and-operate-the-dashboards)
 
+## Try the nine dashboards
+
+Each screenshot below comes from **Grafana OSS 12.3.1**. Choose **Demo JSON** to replay the example with the bundled [TestData source](https://grafana.com/docs/grafana/latest/datasources/testdata/). Add that connection once, then save the raw JSON or copy its contents. In Grafana, open **Dashboards → New → Import**, upload or paste the JSON, select TestData and keep the saved UTC window. The sample data is embedded in each file.
+
+For your own data, use the **PostgreSQL JSON** next to each image with the [schema, fixtures and access guidance](https://github.com/yoaoxd/devops-helper/tree/main/grafana#connect-your-own-sources). A separate [Prometheus dashboard](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/prediction-prometheus.json) reads the prediction counters and histogram below. The demo and connected versions can coexist.
+
+[All dashboards and previews](https://github.com/yoaoxd/devops-helper/tree/main/grafana) · [Engineering](#engineering-managers) · [Sales](#sales-operations) · [Import instructions](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/)
+
 ## Define one customer outcome
 
 I would settle the denominator before opening Grafana. Suppose one prediction times out at the gateway, the client retries and the second attempt succeeds within the agreed deadline. The gateway saw two attempts. The customer completed one operation. The GPU may have done the work twice.
@@ -29,6 +37,10 @@ Keep request IDs in access-controlled traces. Never turn user identifiers, promp
 Engineering leadership owns the rolling 30-day view. I would add a live incident strip and a link to the last hour.
 
 The first row should fit on one screen. I use a Stat panel for attainment, a bar gauge for the remaining error budget, a time series for consumption and a short table of affected customer journeys. Every row in the table has an owner and an action.
+
+![CTO dashboard. Attainment is still above 99.9%, but both burn windows end at 18×. I would pause the rollout.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/cto.png)
+
+**CTO** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/cto.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/cto.json)
 
 With a **99.9% reliability objective** and **1,000,000 eligible operations**, the allowed number of bad outcomes is 1,000. We observed 800.
 
@@ -50,6 +62,10 @@ I would arrange the panels in request order. A click on an affected region shoul
 2. **Prediction API.** Show latency distributions, error ratio, retries per operation and requests in flight by revision. Overlay the deployment and the moment the weight changed.
 3. **Model server.** Plot queue age, batch size, time to first result, accelerator memory, out-of-memory events and warm replicas. A long queue with low GPU usage is a reason to inspect input processing and storage.
 4. **Infrastructure.** Show unschedulable Pods by reason, available GPU capacity per zone, node pressure, address headroom, DNS failures and artifact download time. Link to the relevant runbook and sampled trace.
+
+![DevOps dashboard. The candidate took 500 operations and failed 150. Stable failed 30 out of 9,500. Check the route weights after rollback.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/devops.png)
+
+**DevOps** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/devops.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/devops.json) · [Prometheus JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/prediction-prometheus.json)
 
 ### Build the panels
 
@@ -147,6 +163,10 @@ The [FinOps unit economics](https://www.finops.org/framework/capabilities/unit-e
 
 Volume grew 25%, spend grew 50% and unit cost grew **20%**. Holding the old rate of $0.05 per prediction constant, 20,000 additional successes explain **$1,000.00** of the increase. The remaining **$1,000.00** comes from the higher blended cost per success. That residual could include mix, capacity, prices or retries. One brief incident cannot explain it without more evidence.
 
+![CFO dashboard. Serving cost rose from $4,000 to $6,000. Successful volume grew 25%, leaving a 20% rise in cost per thousand.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/cfo.png)
+
+**CFO** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/cfo.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/cfo.json)
+
 ### Reproduce the cost panel
 
 This SQL works with synthetic rows. It aggregates costs and outcomes separately before joining. Joining raw billing lines to every prediction would multiply both measures.
@@ -190,11 +210,23 @@ Start with a funnel of eligible sessions, prediction requests, useful results an
 
 A successful HTTP response can contain an unusable answer. Measure a downstream outcome such as a user completing the intended task. Compare equivalent cohorts and time periods, and show sample size. If the candidate received a different language or device mix, investigate that bias before attributing a conversion change to the model.
 
+![Product and growth dashboard. The candidate converted 269 of 625 sessions. Stable converted 7,481 of 11,875. Compare the cohort mix before acting.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/product.png)
+
+**Product and growth** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/product.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/product.json)
+
+The candidate converted 269 of 625 sessions. Stable converted 7,481 of 11,875. Compare the cohort mix before acting.
+
 ### Customer support and operations
 
 Give Support a live status table with the affected feature, broad region, incident start, last verified recovery, workaround and next update time. Link to the incident record. A second row can show backlog, oldest unresolved case and the rate of repeat contacts.
 
 For the example above, **180 failed operations do not imply 180 affected customers**. Calculate affected accounts separately in an authorized system. Keep personal details in the support tool. The dashboard should let an agent answer whether a retry is appropriate and when the next update will arrive.
+
+![Customer support dashboard. The support system identifies 74 distinct accounts and 28 open cases. The next update is due at 11:15 UTC.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/support.png)
+
+**Customer support** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/support.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/support.json)
+
+The support system identifies 74 distinct accounts and 28 open cases. The next update is due at 11:15 UTC.
 
 ## 5. What Security and ML teams should check
 
@@ -204,17 +236,43 @@ Group denied access by reason, service and source category. Correlate privileged
 
 Route high-confidence security events to the security team. Keep raw audit details in its restricted workspace. A dashboard can identify a gap in evidence collection. The evidence itself belongs in the controlled system of record.
 
+![Security dashboard. Expired credentials explain 48 of 86 denials. The two privileged grants need a separate review.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/security.png)
+
+**Security** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/security.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/security.json)
+
+Expired credentials explain 48 of 86 denials. The two privileged grants need a separate review.
+
 ### Data science and MLOps
 
 I would pair serving performance with model quality in every release view. Show model version, queue age, warm replicas, p95, GPU memory, cost per successful prediction and the number of results with verified labels.
 
 For a classifier, compare recall by class and language against stable. Display the age and coverage of ground truth. A model released today can look excellent if only the easiest cases have labels. Until a representative sample arrives, show **Evaluation pending**. A shift in input distribution is a reason to investigate, and measured degradation on comparable labeled data is a stronger basis for rollback.
 
-### Engineering managers and sales operations
+![MLOps dashboard. The candidate’s p95 reached 1.71 seconds. Only 60 of 500 predictions have verified labels, so recall stays pending.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/mlops.png)
+
+**MLOps** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/mlops.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/mlops.json)
+
+The candidate’s p95 reached 1.71 seconds. Only 60 of 500 predictions have verified labels, so recall stays pending.
+
+### Engineering managers
 
 For engineering managers I would show deployment lead time, blocked reviews, incidents requiring rollback and the age of follow-up work. A long review queue calls for a staffing or process discussion. Avoid individual output rankings.
 
-For sales operations, group adoption and contractual availability by product tier. Compare the service objective with each contract's actual measurement window and exclusions. A rolling internal SLO alone cannot determine customer credits. Restrict account-level commercial details to approved users.
+![Engineering managers dashboard. Four of seven blocked reviews belong to Platform. Rotate a reviewer and check how long the oldest item stays open.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/engineering.png)
+
+**Engineering managers** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/engineering.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/engineering.json)
+
+Four of seven blocked reviews belong to Platform. Rotate a reviewer and check how long the oldest item stays open.
+
+### Sales operations
+
+Group adoption and contractual availability by product tier. Compare the service objective with each contract's actual measurement window and exclusions. A rolling internal SLO alone cannot determine customer credits. Restrict account-level commercial details to approved users.
+
+![Sales operations dashboard. Enterprise availability closed at 99.94% against a 99.95% target. Review the three contracts before discussing credits.](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/previews/sales.png)
+
+**Sales operations** · [Demo JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/demo/sales.json) · [PostgreSQL JSON](https://raw.githubusercontent.com/yoaoxd/devops-helper/main/grafana/live/sales.json)
+
+Enterprise availability closed at 99.94% against a 99.95% target. Review the three contracts before discussing credits.
 
 ## 6. Build and operate the dashboards
 
