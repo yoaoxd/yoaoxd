@@ -8,7 +8,29 @@ That is the test I would design for. The example is a public prediction API with
 
 ![A cloud load balancer forwards HTTPS to Kong, then the prediction API and a private GPU pool. GitHub Actions provisions the cloud, Flux reconciles the cluster and the model comes from private storage.](../assets/kubernetes-platform.svg)
 
-This is a reference design. The address calculation runs locally, the workflow shows a plan job, and the Kubernetes examples describe the serving path. The cloud resources still need account-specific configuration, quotas and a staging rollout.
+I put the private foundation in [DevOps Helper](https://github.com/yoaoxd/devops-helper). Start with one of the three Terraform roots below. Each creates a **private Kubernetes API and private workers** with outbound NAT. The separate Kong installation starts with an **internal HTTPS load balancer**. The public prediction route later in this article is a design for a subsequent, explicitly reviewed change.
+
+| Cloud | Network and cluster code | Terraform root and tests | Kong configuration |
+| --- | --- | --- | --- |
+| AWS | [EKS Auto Mode](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/eks/main.tf) | [AWS stack](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks/aws) | [Internal NLB](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/kong/aws.yaml) |
+| Azure | [AKS with Azure CNI Overlay](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/aks/main.tf) | [Azure stack](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks/azure) | [Internal Standard LB](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/kong/azure.yaml) |
+| Google Cloud | [Regional GKE with Dataplane V2](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/gke/main.tf) | [GCP stack](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks/gcp) | [Internal passthrough LB](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/kong/gcp.yaml) |
+
+[Setup guide and OIDC variables](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks) · [Kong module](https://github.com/yoaoxd/devops-helper/tree/main/terraform/modules/kong) · [GitHub Actions checks](https://github.com/yoaoxd/devops-helper/blob/main/.github/workflows/private-platform-checks.yml) · [Delivery workflow](https://github.com/yoaoxd/devops-helper/blob/main/.github/workflows/private-platform.yml)
+
+**Try a plan without a cloud account.** With Terraform 1.12.2, Helm 3, Ruby and Git installed, run the following in Bash. Change `aws` to `azure`, `gcp` or `kong` to check another root.
+
+```bash
+git clone https://github.com/yoaoxd/devops-helper.git
+cd devops-helper
+root=terraform/stacks/aws
+terraform -chdir="$root" init -backend=false -lockfile=readonly
+terraform -chdir="$root" validate
+terraform -chdir="$root" test
+bash scripts/check_kong.sh
+```
+
+These tests exercise mocked plans and render all three Kong variants. A live installation still requires a state store, cloud identity, network connectivity, quota and a staging test. GPU pools, model storage, application credentials, public DNS and the MLOps rollout are separate extensions.
 
 [Networks](#1-reserve-addresses-before-building-the-cluster) · [Terraform](#2-build-the-cloud-foundation-in-order) · [GitHub Actions](#3-plan-with-github-actions-and-short-lived-credentials) · [Kong](#4-expose-one-route-through-kong) · [MLOps](#5-release-a-model-with-a-way-back) · [Failure drills](#6-test-the-failures-that-matter)
 
@@ -80,17 +102,23 @@ Publish only the subnet IDs, cluster names and endpoints needed by the next root
 
 ### AWS · EKS
 
+**In the [EKS module](https://github.com/yoaoxd/devops-helper/tree/main/terraform/modules/eks)** I use Auto Mode. Each zone gets an outbound NAT gateway. Workers and cluster interfaces share private /19s. Only the private subnets carry the internal load balancer tag. The designated bootstrap role receives access through an EKS access entry. The following design separates the cluster interfaces and uses managed node groups when those controls are needed.
+
 - Use an encrypted, versioned [S3 backend with `use_lockfile = true`](https://developer.hashicorp.com/terraform/language/backend/s3). Create `aws_vpc`, `aws_subnet` and per-zone route tables. Public subnets host the internet-facing network load balancer and one NAT gateway per zone. Private worker subnets send internet egress to the NAT in their own zone. Add private endpoints for S3 and the required AWS APIs.
 - Give `aws_eks_cluster` the dedicated [cluster interface subnets](https://docs.aws.amazon.com/eks/latest/userguide/network-reqs.html). Set `endpoint_private_access = true` and `endpoint_public_access = false` inside `vpc_config`. Enable VPC DNS support and hostnames. Permit TCP 443 from the approved management path and required nodes to the [private API](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html).
 - Place `aws_eks_node_group` workers in the three private /19s. The VPC CNI consumes subnet addresses for Pods, so monitor free addresses and enable [policy enforcement](https://docs.aws.amazon.com/eks/latest/userguide/cni-network-policy.html). Add the [Pod Identity agent](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html), ECR, S3, Secrets Manager and RDS. The [AWS Load Balancer Controller](https://docs.aws.amazon.com/eks/latest/userguide/network-load-balancing.html) manages the public NLB for Kong.
 
 ### Azure · AKS
 
+**In the [AKS module](https://github.com/yoaoxd/devops-helper/tree/main/terraform/modules/aks)** I reserve a /20 for private endpoints instead of the smaller /24 in the sizing example. The cluster has a private DNS zone, Cilium, a user-assigned identity and a zonal system pool. Link or forward private DNS to the management network before the Kong job.
+
 - Create a resource group, a storage account and a private [Blob state backend using Entra ID](https://developer.hashicorp.com/terraform/language/backend/azurerm). Provision `azurerm_virtual_network`, separate node and private endpoint subnets, network security groups and private DNS links. For this VNet, attach a [user-assigned NAT gateway](https://learn.microsoft.com/en-us/azure/aks/egress-outboundtype) before creating AKS.
 - Set `private_cluster_enabled = true` on `azurerm_kubernetes_cluster`. Use [private DNS](https://learn.microsoft.com/en-us/azure/aks/private-clusters) reachable from management and disable the public FQDN where appropriate. Set the Azure network plugin to overlay mode, use the Pod and Service ranges above and set `dns_service_ip` inside the Service range. Enable a compatible policy engine.
 - Spread system and application pools across zones. Add GPU capacity through `azurerm_kubernetes_cluster_node_pool` in supported zones. Enable the OIDC issuer and [Microsoft Entra Workload ID](https://learn.microsoft.com/en-us/azure/aks/workload-identity-overview). Use ACR, Blob Storage, Key Vault, PostgreSQL Flexible Server and the Standard Load Balancer for Kong. Verify each private endpoint resolves to its private address.
 
 ### Google Cloud · GKE
+
+**In the [GKE module](https://github.com/yoaoxd/devops-helper/tree/main/terraform/modules/gke)** I reuse the network module’s compact reservation. Nodes occupy `10.30.0.0/20`, Services use `10.30.16.0/20` and Pods use `10.30.128.0/17`. The control plane reserves `172.22.0.0/28`. Use these actual ranges when configuring routes and firewall rules. The larger layout in section 1 is an alternative for growth.
 
 - Use a versioned [Cloud Storage backend](https://developer.hashicorp.com/terraform/language/backend/gcs). Enable the required APIs, create `google_compute_network` in custom mode and a regional `google_compute_subnetwork` with [named secondary ranges](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/alias-ips) for Pods and Services. Enable Private Google Access. Add Cloud Router and Cloud NAT for approved external destinations.
 - Use a regional `google_container_cluster` with VPC-native routing, private nodes and [restricted control-plane access](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/latest/network-isolation). Disable the external IP endpoint, restrict internal access to approved sources and review the DNS endpoint separately. Reserve any control-plane range needed by the chosen connectivity mode. Reference the secondary range names in `ip_allocation_policy`.
@@ -105,6 +133,14 @@ Start the cluster with the CPU system pool. Use a dedicated node identity for im
 Before provisioning a GPU, I would verify that an ordinary internet client cannot reach the Kubernetes API, a management job can resolve and reach it, and a test workload can read only its own test object. A private IP alone cannot prove all three.
 
 ## 3. Plan with GitHub Actions and short-lived credentials
+
+**How I would run the repository.** The [checks workflow](https://github.com/yoaoxd/devops-helper/blob/main/.github/workflows/private-platform-checks.yml) runs four Terraform test suites and renders the Kong chart without cloud access. The [manual workflow](https://github.com/yoaoxd/devops-helper/blob/main/.github/workflows/private-platform.yml) runs only in an explicitly enabled private deployment copy. Use the [environment setup guide](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks#3-configure-github-actions) to configure OIDC, state and restricted runners.
+
+1. Select a cloud and run `cluster` in `plan` mode. Review the network, identity grants and costs.
+2. Approve the same commit and rerun with `apply` and its review digest. The [plan guard](https://github.com/yoaoxd/devops-helper/blob/main/scripts/plan_guard.py) rejects destructive changes or a different change set.
+3. Check the new management path and private DNS. Repeat `plan` and `apply` for `kong`. The [driver](https://github.com/yoaoxd/devops-helper/blob/main/scripts/platform.sh) uses a separate state, installs missing Gateway API CRDs on apply and checks the internal proxy after rollout.
+
+The smaller workflow below illustrates just the planning step for a team that chooses to split network, services and cluster ownership even further.
 
 I separate untrusted pull requests from deployment. A public PR can run formatting and isolated tests on a disposable GitHub-hosted runner without cloud access. Only a reviewed commit from a protected branch enters the infrastructure workflow, which belongs in a dedicated, access-controlled repository.
 
@@ -196,6 +232,10 @@ For an actual delivery pipeline, I would add four controls.
 4. **Verify.** Probe DNS, private connectivity, policy enforcement and one authenticated request through Kong. Run scheduled drift reports and route findings to owners. If an apply stops halfway, inspect the actual resources and state before replanning. Reverting Git alone cannot recover deleted data.
 
 ## 4. Expose one route through Kong
+
+**Test the private route first.** The [Kong Helm release](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/kong/main.tf) and [shared values](https://github.com/yoaoxd/devops-helper/blob/main/terraform/modules/kong/values.yaml) deploy three gateways and two controllers. With a trusted certificate and a private DNS record, use the [sample HTTPS route](https://github.com/yoaoxd/devops-helper/blob/main/terraform/stacks/route.yaml) and [smoke test](https://github.com/yoaoxd/devops-helper/tree/main/terraform/stacks#5-test-one-tls-route) to verify the path from a permitted client. Confirm a denied client cannot connect. Terraform owns this Helm release. If Flux takes over, migrate ownership before enabling reconciliation.
+
+A Gateway named `public` does not change the load balancer’s scheme. To expose the following route, I would provision a separately reviewed public edge, configure authentication and quotas, then validate the certificates, source restrictions, target health and DNS before directing traffic to it.
 
 The public path is HTTPS on port 443 to a regional layer-four load balancer, then Kong Gateway, then a private prediction API. That API validates the request and calls a model server over a cluster-only Service. Keep the Kong Admin API, Kubernetes API, model ports, metrics and training jobs off the public listener.
 
