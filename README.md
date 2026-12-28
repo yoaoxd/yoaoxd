@@ -31,6 +31,17 @@ See how an edit and its reversal can produce identical summaries in a Terraform 
 **[Which directory will Flux deploy?](articles/gitops-flux.md)**<br>
 Trace a Kubernetes service from a local generator to the path Flux watches in Git.
 
+**[How to Control AI Slop Before Deployment](articles/01-controlling-ai-slop.md)**<br>
+Review generated code through observable behavior, boundary cases and deployment checks.
+
+
+**[Turning Incidents into Regression Tests and Reusable Knowledge](articles/02-incidents-to-regressions.md)**<br>
+Preserve incident findings in executable checks and a searchable knowledge base.
+
+
+**[When Multicloud Is Better Than a Single Cloud](articles/03-multicloud-when-it-wins.md)**<br>
+Evaluate provider independence, recovery drills and the operating cost of a second cloud.
+
 ## Engineering projects
 
 **[DevOps Helper](https://github.com/yoaoxd/devops-helper)** · Terraform, Grafana, GitHub Actions, Argo CD, Flux<br>
